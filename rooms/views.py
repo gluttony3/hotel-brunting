@@ -7,10 +7,10 @@ def main_page(request):
         "rooms": rooms
     }
     return render(request,template_name="main_page.html", context=context)
-# # Функція представлення сторінки з деталями кімнат
-def room_detail(request,id):
-    Room.objects.get(id = room_id)
+ # Функція представлення сторінки з деталями кімнат
+def room_detail(request, room_id):
+    room = Room.objects.get(id=room_id)
     context = {
-        "room":room
+        "room": room
     }
-return render(request, template_name="room_detail.html", context=context)
+    return render(request, template_name="room_detail.html", context=context)
